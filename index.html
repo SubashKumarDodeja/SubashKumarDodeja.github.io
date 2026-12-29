@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Subash Kumar — Unity Developer building performant games, multiplayer systems and interactive experiences.">
+  <title>Subash Kumar | Unity Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f7f8fc;--surface:#fff;--ink:#182033;--muted:#667085;--line:#e7eaf1;--accent:#5b63e8;--accent2:#e9eaff;--green:#1c9b73;--shadow:0 18px 55px rgba(26,36,68,.08);--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(247,248,252,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,234,241,.8)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 20px "Space Grotesk";letter-spacing:-.7px}.brand span{color:var(--accent)}nav{display:flex;gap:25px;align-items:center;font-size:13px;font-weight:600;color:#596176}nav a:hover{color:var(--accent)}.nav-cta{background:var(--ink);color:white;padding:11px 17px;border-radius:12px}
+    .hero{padding:92px 0 78px;display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:7px 12px;border:1px solid #dfe3f3;background:#fff;border-radius:99px;color:#505a78;font-size:12px;font-weight:700;letter-spacing:.04em}.dot{width:8px;height:8px;background:#20b486;border-radius:50%;box-shadow:0 0 0 4px #e2f7ef}.hero h1{font:700 clamp(43px,6vw,72px)/1.06 "Space Grotesk";letter-spacing:-3.4px;margin:22px 0 20px}.hero h1 em{font-style:normal;color:var(--accent)}.lead{max-width:620px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:13px;font-weight:700;font-size:14px;border:1px solid var(--line);background:white}.btn.primary{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 9px 22px #5b63e833}
+    .hero-art{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center}
+    .orb{width:290px;height:290px;border-radius:34% 66% 57% 43%/42% 39% 61% 58%;background:linear-gradient(145deg,#777df4,#555ddc 58%,#343caa);transform:rotate(-12deg);box-shadow:0 30px 65px #5962dc55;position:relative;display:grid;place-items:center}
+    .orb:before{content:"";position:absolute;inset:27px;border:1px solid #ffffff55;border-radius:inherit}
+    .orb img{width:116px;height:116px;position:relative;z-index:1;transform:rotate(12deg);object-fit:contain;filter:drop-shadow(0 8px 18px rgba(17,22,56,.25))}
+    .float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:12px;font-weight:700;max-width:190px;z-index:2}.float-card small{display:block;color:var(--muted);font-weight:500}
+    .fc1{top:20%;left:3%}.fc2{top:25%;right:5%}.fc3{top:44%;left:-12%}.fc4{top:44%;right:-12%}.fc5{bottom:15%;left:0}.fc6{bottom:17%;right:0}
+    section{padding:66px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.kicker{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}.section-head h2{font:700 clamp(28px,4vw,40px)/1.15 "Space Grotesk";letter-spacing:-1.3px;margin:7px 0 0}.section-head p{color:var(--muted);max-width:470px;margin:0;font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel,.project,.skill,.timeline-item,.award{background:var(--surface);border:1px solid var(--line);border-radius:18px}.stat{padding:22px}.stat strong{display:block;font:700 30px "Space Grotesk";letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted);font-weight:600}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{padding:28px}.panel h3{font:700 20px "Space Grotesk";margin:0 0 12px}.panel p{color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+    .chip{background:#f0f1ff;color:#4e56c9;padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:700}
+    .quick-list{display:flex;flex-direction:column;justify-content:center;gap:22px}
+    .quick{display:flex;gap:12px;align-items:flex-start}.quick b{display:block;font-size:13px}.quick span{display:block;color:var(--muted);font-size:12px}.icon{width:35px;height:35px;border-radius:11px;background:var(--accent2);color:var(--accent);display:grid;place-items:center;font-weight:800;flex:none}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.project{overflow:hidden;transition:.2s}.project:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.project-visual{height:170px;padding:22px;display:flex;align-items:end;justify-content:space-between;position:relative;overflow:hidden;color:white}.project-visual:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff40;border-radius:50%;right:22px;top:-80px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff0b}.project-visual strong{font:700 25px "Space Grotesk";position:relative;z-index:1}.project-visual span{font-size:11px;font-weight:700;position:relative;z-index:1;background:#ffffff25;padding:6px 9px;border-radius:8px}.truck{background:linear-gradient(130deg,#f28a36,#d94d3e)}.miami{background:linear-gradient(130deg,#4b65bb,#202c60)}.bigfoot{background:linear-gradient(130deg,#2f986e,#16564e)}.bike{background:linear-gradient(130deg,#d5a52f,#97631d)}.project-body{padding:20px}.project-body h3{font:700 19px "Space Grotesk";margin:0 0 6px}.project-body p{color:var(--muted);font-size:13px;margin:0 0 15px}.project-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:11px;font-weight:700;color:#596176;background:#f2f4f8;padding:6px 9px;border-radius:8px}.text-link{color:var(--accent);font-size:12px;font-weight:700}.note{font-size:12px;color:var(--muted);margin-top:16px}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill{padding:21px}.skill h3{font:700 16px "Space Grotesk";margin:0 0 12px}.skill p{color:var(--muted);font-size:13px;margin:0}.skill .chips{margin-top:14px}
+    .timeline{display:grid;gap:14px}.timeline-item{padding:24px;display:grid;grid-template-columns:190px 1fr;gap:25px}.time{font-size:12px;color:var(--accent);font-weight:700}.timeline-item h3{font:700 18px "Space Grotesk";margin:0}.company{font-size:13px;color:var(--muted);margin:3px 0 12px}.timeline-item ul{margin:0;padding-left:18px;color:#5d6679;font-size:13px}.timeline-item li+li{margin-top:7px}
+    .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.award{padding:19px 21px;display:flex;gap:13px;align-items:center}.award b{display:block;font-size:13px}.award span{font-size:12px;color:var(--muted)}
+    .contact{background:#1d2440;color:white;border-radius:28px;padding:42px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}.contact h2{font:700 35px "Space Grotesk";letter-spacing:-1px;margin:0 0 8px}.contact p{color:#c4c9dc;margin:0}.contact .btn{background:white;color:#1d2440;border:0}
+    footer{padding:30px 0 38px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.social{display:flex;gap:16px}.social a:hover{color:var(--accent)}
+    /* Image / Video inside project card */
+    .project-visual.has-media {
+      padding: 0;
+      background: #141827;
+    }
+    .project-visual.has-media::before {
+      display: none; /* hides the decorative circle when real media is used */
+    }
+    .project-visual .media-el {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .project:hover .project-visual .media-el {
+      transform: scale(1.04);
+    }
+    .project-visual .media-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      background: linear-gradient(to top, rgba(16, 21, 38, .82), rgba(16, 21, 38, 0));
+    }
+
+    /* Action buttons in card footer */
+    .project-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: .15s;
+    }
+    .btn-mini:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-mini.play {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-mini.play:hover {
+      opacity: .92;
+      color: #fff;
+    }
+
+    /* Lightbox modal for full gameplay videos / screenshots */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(16, 21, 38, .78);
+      backdrop-filter: blur(6px);
+    }
+    .modal.open {
+      display: grid;
+    }
+    .modal-box {
+      position: relative;
+      width: min(860px, 100%);
+      background: #101424;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+    }
+    .modal-box video,
+    .modal-box img,
+    .modal-box iframe {
+      display: block;
+      width: 100%;
+      max-height: 75vh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border: 0;
+      background: #000;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .92);
+      color: #182033;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }   
+    @media(max-width:800px){nav{gap:12px}nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding-top:65px;gap:20px}.hero-art{min-height:380px}.orb{width:230px;height:230px}.orb img{width:88px;height:88px}.fc3{left:0}.fc4{right:0}.stats{grid-template-columns:repeat(2,1fr)}.about-grid,.skills{grid-template-columns:1fr 1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.contact{grid-template-columns:1fr}.projects{gap:12px}}
+    @media(max-width:540px){.wrap{width:min(100% - 30px,1120px)}.hero h1{letter-spacing:-2px}.section-head{display:block}.section-head p{margin-top:12px}.about-grid,.skills,.projects,.edu-grid{grid-template-columns:1fr}.project-visual{height:145px}.contact{padding:29px 23px}.contact h2{font-size:29px}.hero-art{min-height:360px}.float-card{max-width:145px;padding:8px 10px;font-size:11px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home">Subash Kumar<span>.</span></a><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="nav-cta" href="#contact">Contact</a></nav></div></header>
+<main>
+  <div class="wrap hero" id="home">
+    <div><div class="eyebrow"><i class="dot"></i> UNITY DEVELOPER · KARACHI · OPEN TO RELOCATE &amp; REMOTE</div>
+<h1>From raw idea<br>to<em> shipped game. </em></h1>
+<p class="lead">5+ years shipping Unity &amp; C# titles Android, iOS, and WebGL—focused on modular gameplay systems, server-authoritative multiplayer, and low-end mobile optimization.</p>
+      <div class="actions"><a class="btn primary" href="#projects">Explore my work</a><a class="btn" href="Subash-Kumar-CV.pdf" target="_blank" rel="noopener">View resume</a></div>
+    </div>
+    <div class="hero-art">
+      <div class="orb" aria-label="Unity">
+        <img src="https://cdn.simpleicons.org/unity/ffffff" alt="Unity logo">
+      </div>
+      <div class="float-card fc1">Core &amp; Architecture<small>C# · Unity · SOLID</small></div>
+      <div class="float-card fc2">Platforms &amp; Tools<small>Android · iOS · WebGL</small></div>
+      <div class="float-card fc3">Systems &amp; Mechanics<small>Physics · Gameplay · AI</small></div>
+      <div class="float-card fc4">Networking &amp; APIs<small>NGO · PlayFab · Firebase</small></div>
+      <div class="float-card fc5">Optimization<small>Profiler · Batching · Pooling</small></div>
+      <div class="float-card fc6">AI-Assisted Dev<small>GPT · Gemini · Claude Code</small></div>
+    </div>
+  </div>
+  <section><div class="wrap stats">
+    <div class="stat"><strong>5+</strong><span>Years in game development</span></div><div class="stat"><strong>15+</strong><span>Titles released</span></div><div class="stat"><strong>2M+</strong><span>Total downloads</span></div><div class="stat"><strong>10+</strong><span>Students taught game development</span></div>
+  </div></section>
+  <section id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">A little about me</div><h2>Turning ideas into<br>playable experiences.</h2></div><p>From core gameplay loops and vehicle physics to server-authoritative networking and profiling, I build games that feel responsive and run smoothly on real devices.</p></div>
+    <div class="about-grid"><div class="panel"><h3>Unity Developer</h3><p>I specialize in Android and iOS game production, modular C# architecture, AI behavior, backend integrations (PlayFab, Firebase), and real-time multiplayer. I care about clean, maintainable codebases that stay performant under tight mobile memory and frame-time budgets.</p><div class="chips"><span class="chip">Gameplay programming</span><span class="chip">Mobile optimization</span><span class="chip">Multiplayer</span><span class="chip">Clean architecture</span></div></div>
+      <div class="panel quick-list"><div class="quick"><div class="icon">01</div><div><b>End-to-end development</b><span>From architecture and prototyping to store release.</span></div></div><div class="quick"><div class="icon">02</div><div><b>Multiplayer & backends</b><span>Server-authoritative state, lobby system, matchmaking, and REST APIs.</span></div></div><div class="quick"><div class="icon">03</div><div><b>Optimization</b><span>Profiling, object pooling, culling, batching, and memory management for low-end devices.</span></div></div></div>
+    </div></div></section>
+  <section id="projects"><div class="wrap"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Games & projects.</h2></div><p>A selection of shipped titles and personal experiments.</p></div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/monster-truck.jpg">
+            <source src="./media/monster-truck.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>MONSTER TRUCK</strong>
+            <span>ANDROID / iOS</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Monster Truck</h3>
+          <p>Engineered and refined vehicle physics algorithms for more stable handling on mobile; helped drive the title past 1M+ downloads with a 4.5-star rating.</p>
+          <div class="project-foot">
+            <span class="tag">Vehicle physics</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="video" data-src="./media/monster-truck.m4v">▶ Preview</button>
+              <a class="btn-mini play" href="https://play.google.com/store/apps/details?id=com.gb.monstertruck.stunt" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual has-media">
+          <img class="media-el" src="./media/miami-gangster.jpg" alt="Miami Gangster gameplay screenshot" loading="lazy">
+          <div class="media-overlay">
+            <strong>MIAMI GANGSTER</strong>
+            <span>iOS</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Miami Gangster</h3>
+          <p>Built 3D gameplay mechanics and enemy AI behaviour trees, contributing to stronger player retention and active player counts.</p>
+          <div class="project-foot">
+            <span class="tag">3D · Enemy AI</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="image" data-src="./media/miami-gangster.jpg">View</button>
+              <a class="btn-mini play" href="https://apps.apple.com/pg/app/gangster-crime-mafia-city/id1631339657" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/big-foot.jpg">
+            <source src="./media/big-foot.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>BIG FOOT</strong>
+            <span>ANDROID / iOS</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Big Foot</h3>
+          <p>Worked on 3D mechanics and AI behaviour trees as part of a mobile title that recorded improved retention and active-player metrics.</p>
+          <div class="project-foot">
+            <span class="tag">Gameplay · AI</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="video" data-src="./media/big-foot.m4v">▶ Preview</button>
+              <a class="btn-mini play" href="https://apps.apple.com/pg/app/big-foot-hunt-adventure-game/id6449536056" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/bike-stunt.jpg">
+            <source src="./media/bike-stunt.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>BIKE STUNT</strong>
+            <span>ANDROID</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Bike Stunt</h3>
+          <p>Redesigned levels to improve player engagement, increasing average gameplay time by 3 minutes.</p>
+          <div class="project-foot">
+            <span class="tag">Level Design</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="image" data-src="./media/bike-stunt.jpg">View</button>
+              <a class="btn-mini play" href="https://play.google.com/store/apps/details?id=com.sa.bmx.bicycle.stunt.track" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/horror-academy.jpg">
+            <source src="./media/horror-academy.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>HORROR ACADEMY</strong>
+            <span>ANDROID</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Horror Academy</h3>
+          <p>Designed the level, story, and jump scares, and built the player controller for movement and interaction.</p>
+          <div class="project-foot">
+            <span class="tag">Gameplay · Level Design</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="image" data-src="./media/horror-academy.jpg">View</button>
+              <a class="btn-mini play" href="https://play.google.com/store/apps/details?id=com.gb.endless.nightmare.anime.horror.scary.lovestory" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/build-my-princess.jpg">
+            <source src="./media/build-my-princess.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>BUILD MY PRINCESS</strong>
+            <span>IOS</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Build My Princess</h3>
+          <p>Built the core runner mechanics, player movement, item collection, and dynamic character customization—with different items across levels.</p>
+          <div class="project-foot">
+            <span class="tag">Core Systems · Customization</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="image" data-src="./media/build-my-princess.jpg">View</button>
+              <a class="btn-mini play" href="https://apps.apple.com/pg/app/build-my-princess/id6751720496" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/clean-up.jpg">
+            <source src="./media/clean-up.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>CLEAN UP</strong>
+            <span>IOS</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Clean Up</h3>
+          <p>Built player movement, dirt collection, and AI helpers with their upgrade system.</p>
+          <div class="project-foot">
+            <span class="tag">Gameplay · AI Systems</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="image" data-src="./media/clean-up.jpg">View</button>
+              <a class="btn-mini play" href="https://apps.apple.com/pg/app/asmr-office-clean-up/id6739628131" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual has-media">
+          <video class="media-el" muted loop playsinline preload="metadata" poster="./media/find-hidden-object.jpg">
+            <source src="./media/find-hidden-object.m4v" type="video/mp4">
+          </video>
+          <div class="media-overlay">
+            <strong>FIND HIDDEN OBJECT</strong>
+            <span>2D  Android</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Find Hidden Object</h3>
+          <p>Built the core gameplay and hint system, random hidden-object generation, and level/storyboard progression where items found each level piece together the story and secrets.</p>
+          <div class="project-foot">
+            <span class="tag">Gameplay · Level Design</span>
+            <div class="project-actions">
+              <button class="btn-mini js-preview" type="button" data-type="image" data-src="./media/find-hidden-object.jpg">View</button>
+              <a class="btn-mini play" href="https://play.google.com/store/apps/details?id=com.te.high.school.gangster" target="_blank" rel="noopener">Play ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="project"><div class="project-visual" style="background:linear-gradient(130deg,#36a9a0,#23617b)"><strong>COLOR BASKET</strong><span>PERSONAL PROJECT</span></div><div class="project-body"><h3>Color Basket</h3><p>Designed color-based gameplay interactions and dynamic scoring, managing development, testing and Android optimization.</p><div class="project-foot"><span class="tag">Unity · C# · Android</span><a class="btn-mini play" href="https://github.com/SubashKumarDodeja/Color-Basket" target="_blank" rel="noopener">Code ↗</a></div></div></article>
+      <article class="project"><div class="project-visual" style="background:linear-gradient(130deg,#a17be8,#55469b)"><strong>HOPPY SCOTCHY</strong><span>WEBGL</span></div><div class="project-body"><h3>Hoppy Scotchy</h3><p>WebGL hopscotch game featuring AI-driven opponents to simulate a multiplayer experience. Top 5 finalist at Developers' Game Jam: Gamebird Edition (2022).</p><div class="project-foot"><span class="tag">Unity · WebGL · AI</span><a class="btn-mini play" href="https://github.com/SubashKumarDodeja/HopScotchGameJam" target="_blank" rel="noopener">Code ↗</a></div></div></article>
+  </div></section>
+  <section id="skills"><div class="wrap"><div class="section-head"><div><div class="kicker">What I work with</div><h2>Technical skills.</h2></div></div>
+    <div class="skills">
+      <div class="skill"><h3>Core & architecture</h3><p>C#, Unity Engine, C, OOP, OOAD, design patterns, SOLID, ScriptableObjects and application architecture.</p></div>
+      <div class="skill"><h3>Gameplay & systems</h3><p>Game physics and mathematics, gameplay loops, scoring, leaderboards, progression, editor tools and AI behaviour systems.</p></div>
+      <div class="skill"><h3>Networking & APIs</h3><p>Netcode for GameObjects, client-server state, REST APIs, real-time communication, PlayFab, Firebase, UGS, WebSocket and WebRTC.</p></div>
+      <div class="skill"><h3>Platforms & tools</h3><p>Android, iOS, WebGL, Git, GitHub and version-control workflows.</p></div>
+      <div class="skill"><h3>Optimization & profiling</h3><p>Unity Profiler, memory profiling, draw calls, batching, culling, Addressables, Asset Bundles and object pooling.</p></div>
+      <div class="skill"><h3>AI-assisted development</h3><p>GPT, Gemini and Claude Code for code generation, refactoring, debugging and development workflows.</p></div>
+    </div></div></section>
+  <section id="experience"><div class="wrap"><div class="section-head"><div><div class="kicker">Where I've contributed</div><h2>Experience.</h2></div></div>
+    <div class="timeline">
+      <article class="timeline-item"><div class="time">JUNE 2024 — PRESENT</div><div><h3>Unity Developer & Consultant</h3><div class="company">Fiverr · Remote · Level 2 Seller</div><ul><li>Built a reusable police-detection package with wanted levels, foot and vehicle chases, and hide-to-escape behaviour.</li><li>Prototyped a VR rhythm-shooter for Oculus and built an infinite-level Ball Blast-style game.</li><li>Taught Unity and C# to 10+ students through hands-on programming lessons.</li><li>Delivered Unity applications for international clients, from architecture through Android release.</li></ul></div></article>
+      <article class="timeline-item"><div class="time">MAY 2025 — JULY 2025</div><div><h3>Game Developer</h3><div class="company">Algozen · Contract · Remote</div><ul><li>Delivered a real-time multiplayer game for 2–8 players in three months using Unity Lobby and Multiplay.</li><li>Implemented server-authoritative game logic and action validation with Netcode for GameObjects.</li><li>Optimized network payloads and server allocation, reducing communication latency by 25% across multi-region sessions.</li><li>Integrated Firebase through REST APIs for secure sign-in and player data persistence.</li></ul></div></article>
+      <article class="timeline-item"><div class="time">AUGUST 2020 — MAY 2024</div><div><h3>Senior Unity Developer</h3><div class="company">The Game Storm Studios · Karachi</div><ul><li>Shipped 15+ Android and iOS titles over nearly four years.</li><li>Contributed to Monster Truck reaching 1M+ downloads and a 4.5 rating through vehicle-physics improvements.</li><li>Improved memory usage in Miami Gangster and boosted frame rates on low-end Android devices through pooling, occlusion culling and static batching.</li><li>Supported clean architecture, design patterns, mentoring, Git workflows and code reviews.</li></ul></div></article>
+    </div></div></section>
+  <section id="education"><div class="wrap"><div class="section-head"><div><div class="kicker">Beyond the code</div><h2>Education & recognition.</h2></div></div>
+    <div class="edu-grid"><div class="panel"><h3>Bachelor of Computer Science</h3><p>National University of Computer and Emerging Sciences<br>August 2016 – July 2020</p></div><div class="panel"><h3>Recognition</h3><div class="quick-list"><div class="quick"><div class="icon">★</div><div><b>Top 5 Finalist</b><span>Developers' Game Jam: Gamebird Edition · Nov 2022</span></div></div><div class="quick"><div class="icon">★</div><div><b>Team Player of the Month</b><span>The Game Storm Studios · Mar 2023</span></div></div><div class="quick"><div class="icon">★</div><div><b>Employee of the Month</b><span>The Game Storm Studios · Feb 2022</span></div></div></div></div></div>
+  </div></section>
+  <section id="contact"><div class="wrap"><div class="contact"><div><div class="kicker" style="color:#aeb4ff">Have a project in mind?</div><h2>Let's build something great.</h2><p>Open to game development opportunities, collaborations and freelance projects.</p></div><div class="actions"><a class="btn" href="mailto:subashkumar.dodeja@gmail.com">Email me</a><a class="btn" href="Subash-Kumar-CV.pdf" target="_blank" rel="noopener">Resume</a></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Subash Kumar · Unity Developer</span><div class="social"><a href="https://github.com/SubashKumarDodeja" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/subashkumardodeja" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:subashkumar.dodeja@gmail.com">Email</a></div></div></footer>
+<div class="modal" id="mediaModal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div id="mediaContent"></div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const modal = document.getElementById('mediaModal');
+  const content = document.getElementById('mediaContent');
+  const closeBtn = document.getElementById('modalClose');
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-preview');
+    if (!btn) return;
+
+    const type = btn.dataset.type;
+    const src = btn.dataset.src;
+    if (!src) return;
+
+    if (type === 'video') {
+      content.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+      const modalVid = content.querySelector('video');
+      if (modalVid) modalVid.play().catch(() => {});
+    } else if (type === 'youtube') {
+      const sep = src.includes('?') ? '&' : '?';
+      content.innerHTML = `<iframe src="${src}${sep}autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    } else {
+      content.innerHTML = `<img src="${src}" alt="Gameplay preview">`;
+    }
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  });
+
+  function closeMedia() {
+    const modalVid = content.querySelector('video');
+    if (modalVid) modalVid.pause();
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    content.innerHTML = '';
+  }
+
+  closeBtn.addEventListener('click', closeMedia);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeMedia();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeMedia();
+  });
+</script>
+</body></html>
